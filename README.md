@@ -90,5 +90,3 @@ If you have ideas for better prompts, more templates, or UI improvements, feel f
 
 
 
-git clone https://github.com/YOUR_USERNAME/AI-Game-Generator.git
-cd AI-Game-Generator
