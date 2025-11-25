@@ -1,0 +1,120 @@
+{
+  "name": "AI webapp game generator",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -416,
+        -64
+      ],
+      "id": "9f24e956-d17c-4b9e-9023-0b25d0c04483",
+      "name": "Webhook",
+      "webhookId": "b4ac652a-906a-4fef-bce0-192431c7bd66"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.text }}",
+        "options": {
+          "systemMessage": "You are an expert Python developer. Your task is to generate complete, runnable Python code based on the user's request.\n\nIf the user asks for a game, use the 'pygame' library or 'tkinter'.\n\nIf the user asks for a utility app, use 'tkinter'.\n\nDO NOT include any explanations, markdown formatting (like ```python), or comments outside the code.\n\nOUTPUT ONLY THE RAW CODE."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -48,
+        -64
+      ],
+      "id": "8a249289-0a2c-4220-8c6c-ac133ce8f749",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        176
+      ],
+      "id": "20bffc43-0572-4d5d-bb1a-0ac58efc747e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "dwtIA6pqAl5gjV1N",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"output\": $json.output } }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        400,
+        -64
+      ],
+      "id": "6f10bc5a-8f63-4069-a1d9-f3ad3bdf1542",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "37c5bbe9-71ab-4a34-9ad1-d1b8f365ed0a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "59a008d5441036a02277fe4a18df47b3cf15de37cf9198a1d0ad108d5dc7f314"
+  },
+  "id": "tgqM35rgfxdgj5rC",
+  "tags": []
+}
